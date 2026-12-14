@@ -7,24 +7,23 @@
 <h3 align="center">Mathematical Science Student | AI & Software Development | Data Science | Autonomous Systems</h3>
 
 <p align="center">
-  <a href="https://senoamadi-judge.netlify.app/">Live Portfolio</a> •
+  <a href="https://senoamadi-judge.netlify.app/">senoamadi-judge.com</a> •
   <a href="https://www.linkedin.com/in/judge-tshwarelo-senoamadi-b50382376">LinkedIn</a> •
-  <a href="https://github.com/JudgeTshwarelo">GitHub</a>
 </p>
 
 ---
 
 ## About the Project
 
-**Judge Personal Portfolio** is my personal digital platform, designed to showcase my academic background, technical capabilities, projects, achievements, and ongoing development in technology.
+**This repo** is my personal digital platform, designed to showcase my academic background, technical capabilities, projects, achievements, and ongoing development in technology.
 
-I am a Mathematical Science student at the **University of Limpopo**, interested in using mathematics, computing, and engineering principles to develop practical technological solutions.
+I am a Mathematical Science student at the **University of Limpopo**, interested in using mathematics, and engineering principles to develop practical technological solutions.
 
 My interests extend across several interconnected fields:
 
-- **Artificial Intelligence:** Machine learning, intelligent software, and AI-powered applications.
-- **Data Science:** Data analysis, statistical modelling, predictive systems, and data-driven decision-making.
-- **Software Development:** Building applications, web platforms, and software solutions.
+- **Artificial Intelligence:** Machine learning, Automation software, and Deeplearning.
+- **Data:** Data analysis, Data Science, predictive systems, and Databases.
+- **Software Development:** Building web platforms, and software solutions.
 - **Autonomous Systems:** Exploring autonomous drones, intelligent machines, and robotics.
 - **Technology Innovation:** Developing practical solutions to real-world problems through research, experimentation, and engineering.
 
@@ -34,7 +33,7 @@ This portfolio serves as a central place to document my journey, present my work
 
 My long-term vision is to contribute to the development of intelligent technologies that solve meaningful problems and create opportunities for Africa's technological advancement.
 
-I am particularly interested in the intersection of **Artificial Intelligence, Mathematics, Software Engineering, Data Science, and Autonomous Systems**.
+I am particularly interested in the intersection of **Artificial Intelligence, Software Engineering, Data Science, and Autonomous Systems**.
 
 I believe that technology should move beyond theoretical possibilities and become something that can be designed, developed, tested, and applied in the real world.
 
@@ -50,20 +49,6 @@ Some of the projects and initiatives represented in this portfolio include:
 | **Buddy Focus** | A project exploring digital tools for productivity and focus. |
 
 More projects, demonstrations, and technical documentation can be explored through the live portfolio and individual project repositories.
-
-## Portfolio Sections
-
-The portfolio is organised into dedicated sections:
-
-- **Home:** Introduction, professional identity, and overview.
-- **About:** Academic background, interests, and personal development.
-- **Projects:** Selected projects, technical work, and experiments.
-- **Skills:** Technical skills, tools, and areas of development.
-- **Roadmap:** Learning objectives and future technology goals.
-- **Achievements:** Milestones, competitions, and recognitions.
-- **Experience:** Relevant experience and professional development.
-- **Resume:** Access to my professional CV.
-- **Contact:** Professional contact and social links.
 
 ## Technology Stack
 
@@ -82,128 +67,38 @@ Additional libraries and tools may be used where they improve the functionality 
 
 ## Project Architecture
 
-The portfolio follows a modular architecture that separates pages, assets, styling, application logic, structured data, configuration, documentation, and tests.
 
 ```text
 JUDGE-PERSONAL-PORTFOLIO-V2/
 │
 ├── index.html
 │
-├── pages/
+├── Landing Page/
 │   ├── about.html
-│   ├── projects.html
-│   ├── skills.html
+│   ├── connect.html
+│   ├── portfolio-theme.css
+│   ├── portfolio-theme.js
+│   ├── project.html
+│   ├── resume.pdf
 │   ├── roadmap.html
-│   ├── achievements.html
-│   ├── experience.html
-│   ├── resume.html
-│   └── contact.html
+│   └── skills.html
 │
-├── assets/
-│   ├── images/
-│   │   ├── profile/
-│   │   ├── projects/
-│   │   ├── backgrounds/
-│   │   └── icons/
-│   ├── videos/
-│   ├── documents/
-│   └── fonts/
-│
-├── css/
-│   ├── main.css
-│   ├── variables.css
-│   ├── reset.css
-│   ├── layout.css
-│   ├── responsive.css
-│   ├── components/
-│   └── pages/
-│
-├── js/
-│   ├── main.js
-│   ├── navigation.js
-│   ├── theme.js
-│   ├── animations.js
-│   ├── scroll.js
-│   ├── media.js
-│   ├── contact.js
-│   ├── components/
-│   ├── modules/
-│   └── utils/
-│
-├── data/
-│   ├── profile.json
-│   ├── projects.json
-│   ├── skills.json
-│   ├── achievements.json
-│   ├── experience.json
-│   ├── roadmap.json
-│   └── social-links.json
-│
-├── config/
-│   ├── site-config.js
-│   └── navigation-config.js
-│
-├── docs/
-│   ├── architecture.md
-│   ├── installation.md
-│   ├── development.md
-│   └── deployment.md
-│
-├── tests/
-│   ├── navigation.test.js
-│   ├── theme.test.js
-│   └── validation.test.js
+├── Files/
+│   ├── 20250414_090607.jpg
+│   ├── Aether Vid.mp4
+│   ├── aether-logo.png
+│   ├── buddy focus.png
+│   ├── footer_pic.jpg
+│   ├── holiness companion.png
+│   ├── home_pic.jpg
+│   ├── judge_pic.jpg
+│   ├── logo_judge.png
+│   └── senoamadi financial servives.png
 │
 ├── .gitignore
 ├── README.md
 └── LICENSE
 ```
-
-*Note: This structure represents the intended modular architecture for the V2 project. Individual folders and files may be introduced as development progresses.*
-
-### Architectural Principles
-
-The project is guided by the following principles:
-
-1. **Modularity:** Keep application components separated according to their responsibilities.
-2. **Reusability:** Build reusable navigation, cards, notifications, and other interface components.
-3. **Maintainability:** Organise code to make future improvements easier.
-4. **Scalability:** Allow additional pages, projects, and functionality to be introduced without restructuring the entire application.
-5. **Separation of concerns:** Keep content, presentation, configuration, and application logic independent wherever practical.
-6. **Responsive design:** Ensure the portfolio works across desktop, tablet, and mobile devices.
-
-## Development Setup
-
-### Requirements
-
-- A modern web browser.
-- Visual Studio Code or another code editor.
-- Git.
-- A local development server, such as the VS Code Live Server extension.
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/JudgeTshwarelo/judge-tshwarelo-portfolio.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd judge-tshwarelo-portfolio
-```
-
-Open the project in Visual Studio Code:
-
-```bash
-code .
-```
-
-Run the portfolio using Live Server or another local HTTP server.
-
-Open the local address provided by your development server in a browser.
 
 ## Deployment
 
@@ -235,7 +130,6 @@ I am interested in connecting with developers, engineers, researchers, entrepren
 
 <p>
   <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/judge-tshwarelo-senoamadi-b50382376">Judge Tshwarelo</a><br>
-  <strong>GitHub:</strong> <a href="https://github.com/JudgeTshwarelo">JudgeTshwarelo</a><br>
   <strong>Portfolio:</strong> <a href="https://senoamadi-judge.netlify.app/">senoamadi-judge.netlify.app</a>
 </p>
 
@@ -248,5 +142,11 @@ I am interested in connecting with developers, engineers, researchers, entrepren
 </p>
 
 <p align="center">
-  © Judge Tshwarelo. All rights reserved.
+  © Tshwarelo Judge - All rights reserved.
 </p>
+
+
+
+
+
+
