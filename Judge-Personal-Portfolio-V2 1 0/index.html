@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="LOGO_JUDGE.png" />
+  <title>HOME | JUDGE TSHWARELO</title>
+  <!-- Prevent zoom on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="p.cs" />
+  <meta name="description"
+    content="Judge Tshwarelo — Software Engineer. Portfolio for product-focused web & systems engineer. Ready for interviews and production deployments." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Judge Tshwarelo — Software Engineer</title>
+
+  <!-- Tailwind via CDN (good for quick prototypes). Replace with a build pipeline for production. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===== Theme variables ===== */
+    :root {
+      --desktop-header-bg: rgba(10, 26, 47, 0.95);
+      --mobile-nav-bg: rgba(10, 26, 47, 0.9);
+      --bg: #0b0e13;
+      --panel: #11161f;
+      --card-bg: rgba(0, 0, 0, 0.85);
+      --text: #e7eefb;
+      --muted: #8b97a8;
+      --brand: #6aa9ff;
+      --brand-2: #8a7dff;
+      --accent: #74b9ff;
+      --hero-accent: #ffd700;
+      --button-text: #0b0e13;
+      --border: rgba(255, 255, 255, 0.12);
+      --nav-border: rgba(255, 255, 255, 0.1);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.25);
+      --maxw: 1200px;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --desktop-header-bg: rgba(255, 255, 255, 0.95);
+      --mobile-nav-bg: rgba(255, 255, 255, 0.9);
+      --bg: #ffffff;
+      --panel: #f1f6fc;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text: #102a43;
+      --muted: #52677d;
+      --brand: #2563eb;
+      --brand-2: #3b82f6;
+      --accent: #2563eb;
+      --hero-accent: #2563eb;
+      --button-text: #ffffff;
+      --border: rgba(16, 42, 67, 0.16);
+      --nav-border: rgba(16, 42, 67, 0.16);
+      --shadow: 0 10px 30px rgba(16, 42, 67, 0.14);
+      --shadow-soft: 0 6px 16px rgba(16, 42, 67, 0.12);
+    }
+
+    /* ===== RESET & BASE ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    section {
+      min-height: 100vh;
+      height: auto;
+      margin-top: 1px;
+    }
+
+    /* ===== DESKTOP HEADER ===== */
+    header {
+      width: 100%;
+      background: var(--desktop-header-bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .logo h1 {
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    nav.desktop-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav.desktop-nav ul li a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    nav.desktop-nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    nav.desktop-nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--panel);
+      transform: scale(1.05);
+    }
+
+    nav.mobile-nav {
+      display: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header {
+        display: none;
+      }
+
+      nav.mobile-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+        position: fixed;
+        right: 12px;
+        bottom: 16px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        width: auto;
+        background: var(--mobile-nav-bg);
+        color: var(--text);
+        padding: 1rem 0.7rem;
+        border: 1px solid var(--nav-border);
+        border-radius: 3rem;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1100;
+      }
+
+      nav.mobile-nav .mobile-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+        color: var(--text);
+        font-size: 0.6rem;
+        font-weight: 600;
+      }
+
+      nav.mobile-nav .mobile-brand img {
+        width: 2.4rem;
+        height: 2.4rem;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+      }
+
+      .menu-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.65rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: transform 0.2s, filter 0.2s;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .menu-item:hover,
+      .menu-item:focus-visible {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 8px var(--accent));
+      }
+
+      .menu-item i {
+        font-size: 1.45rem;
+        color: var(--accent);
+      }
+
+      main {
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav.mobile-nav {
+        gap: 0.7rem;
+        right: 8px;
+        bottom: 10px;
+        padding: 0.85rem 0.6rem;
+      }
+
+      .menu-item i {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* smaller screens mission cards */
+    @media (max-width: 1024px) {
+      .mission-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mission-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .about-mission h2 {
+        font-size: 2rem;
+      }
+
+      .about-mission p {
+        font-size: 1rem;
+      }
+
+      /* Mobile home section */
+      #home {
+        padding: 120px 15px 60px 15px;
+      }
+
+      #home .content,
+      #home .content1 {
+        padding: 20px;
+        max-width: 100%;
+      }
+
+      #home h1 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+      }
+
+      #home h2 {
+        font-size: 1.2em;
+      }
+
+      #home p {
+        font-size: 0.95em;
+        line-height: 1.6;
+      }
+
+      .chips {
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .chip {
+        padding: 6px 10px;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .cta {
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+
+      .statbar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .stat {
+        padding: 10px 8px;
+      }
+
+      .stat b {
+        font-size: 14px;
+      }
+
+      .stat div {
+        font-size: 0.85em;
+      }
+    }
+
+    @media (max-width: 750px) {
+      section {
+        flex-direction: column;
+        padding: 100px 15px;
+      }
+
+      #home .content,
+      #home .content1 {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      #home .content img {
+        max-width: 250px;
+      }
+    }
+
+    /* small visual helpers */
+    .active-link {
+      outline: 2px solid rgba(116, 185, 255, 0.12);
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-container {
+        flex-direction: column;
+        width: 320px;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .hero-logo {
+        width: 150px;
+        height: 150px;
+      }
+
+      .hero-logo img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .hero-content {
+        width: 300px;
+      }
+
+      .hero-content h1 {
+        font-size: 24px;
+      }
+
+      .hero-content p {
+        font-size: 14px;
+      }
+
+      .chip {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+
+      .btn {
+        font-size: 12px;
+        padding: 8px 14px;
+      }
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 20px;
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== HOME ===== */
+    #home {
+      background: url("HOME_PIC.jpg") no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 100px 20px 60px 20px;
+      padding-top: 120px;
+    }
+
+    #home .content {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 600px;
+      flex: 1 1 100%;
+      min-width: 280px;
+    }
+
+    #home .content1 {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 500px;
+      flex: 1 1 100%;
+      min-width: 280px;
+    }
+
+    #home .content img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 10%;
+      margin: 20px auto;
+      border: 3px solid #0a1a2f;
+      display: block;
+    }
+
+    #home h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    #home h2 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+
+    #home p {
+      font-size: 1em;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    #home p sub {
+      font-size: 0.85em;
+      opacity: 0.8;
+    }
+
+    /* ====== Hero ====== */
+    .statbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat b {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .stat div {
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-media .mock {
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      background: radial-gradient(1000px 400px at -10% -30%,
+          rgba(106, 169, 255, 0.25),
+          transparent 60%),
+        radial-gradient(800px 400px at 110% 130%,
+          rgba(138, 125, 255, 0.25),
+          transparent 55%),
+        #0e131b;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #8fb4ff;
+    }
+
+    .hero-media .label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #0b0e13aa;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    */ .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: var(--button-text);
+      font-weight: 700;
+      border: none;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.ghost:hover {
+      background: var(--panel);
+    }
+
+    .accent {
+      color: var(--hero-accent);
+    }
+
+    #home .content1 h2 {
+      color: var(--text) !important;
+    }
+
+    #home {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: clamp(1rem, 2.4vw, 2rem);
+      width: calc(100% - 2rem);
+      max-width: 1440px;
+      min-height: auto;
+      margin: 0 auto;
+      padding: 96px 24px 32px;
+      position: relative;
+      isolation: isolate;
+      background: none;
+    }
+
+    #home::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: url("HOME_PIC.jpg") center / cover no-repeat;
+      content: "";
+    }
+
+    #home .content,
+    #home .content1 {
+      display: flex;
+      min-width: 0;
+      max-width: none;
+      height: auto;
+      flex-direction: column;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+
+    #home .content {
+      align-items: center;
+      text-align: center;
+    }
+
+    #home .content .chips,
+    #home .content .cta {
+      justify-content: center;
+    }
+
+    #home .content > p,
+    #home .content > h1,
+    #home .content > .chips,
+    #home .content > .cta,
+    #home .content > .statbar {
+      width: 100%;
+    }
+
+    #home .content .statbar {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+    }
+
+    #home .content1 > img {
+      width: 100% !important;
+      max-width: 100%;
+      height: 125px;
+      aspect-ratio: auto;
+      margin: 0.5rem 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    #home .aether-video-preview {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #070b12 url("aether-logo.png") center / cover no-repeat;
+      color: #fff;
+      cursor: pointer;
+      isolation: isolate;
+      text-align: left;
+    }
+
+    .aether-video-preview video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease, filter 0.3s ease;
+    }
+
+    .aether-video-preview::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 10, 20, 0.05) 25%, rgba(5, 10, 20, 0.82) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .aether-video-preview__play {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      background: rgba(8, 18, 35, 0.65);
+      color: #fff;
+      font-size: 1.15rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+      pointer-events: none;
+    }
+
+    .aether-video-preview__caption {
+      position: absolute;
+      z-index: 2;
+      right: 1rem;
+      bottom: 0.9rem;
+      left: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      pointer-events: none;
+    }
+
+    .aether-video-preview__caption strong {
+      font-size: 0.95rem;
+    }
+
+    .aether-video-preview__caption span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.75rem;
+    }
+
+    #home .aether-video-preview:hover video,
+    #home .aether-video-preview:focus-visible video {
+      transform: scale(1.035);
+      filter: brightness(0.82);
+    }
+
+    #home .aether-video-preview:hover .aether-video-preview__play,
+    #home .aether-video-preview:focus-visible .aether-video-preview__play {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(37, 99, 235, 0.85);
+    }
+
+    #home .aether-video-preview:focus-visible,
+    .aether-video-dialog button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .aether-video-dialog {
+      width: min(920px, calc(100vw - 2rem));
+      max-width: none;
+      max-height: calc(100vh - 2rem);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      background: #0b1220;
+      color: #f3f7ff;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 36px rgba(74, 144, 255, 0.18);
+    }
+
+    .aether-video-dialog::backdrop {
+      background: rgba(3, 8, 18, 0.78);
+      backdrop-filter: blur(9px);
+    }
+
+    .aether-video-dialog__header,
+    .aether-video-dialog__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .aether-video-dialog__header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .aether-video-dialog__eyebrow {
+      margin: 0 0 0.2rem;
+      color: #83b7ff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .aether-video-dialog__title {
+      margin: 0;
+      color: #f3f7ff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .aether-video-dialog__close {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3f7ff;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .aether-video-dialog__close:hover {
+      transform: rotate(90deg);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .aether-video-dialog__player {
+      display: block;
+      width: 100%;
+      max-height: min(68vh, 640px);
+      aspect-ratio: 16 / 9;
+      background: #03060b;
+      object-fit: contain;
+    }
+
+    .aether-video-dialog__footer {
+      color: rgba(235, 242, 255, 0.72);
+      font-size: 0.82rem;
+    }
+
+    .aether-video-dialog__footer i {
+      margin-right: 0.35rem;
+      color: #83b7ff;
+    }
+
+    @media (max-width: 600px) {
+      .aether-video-dialog {
+        width: calc(100vw - 1rem);
+        border-radius: 16px;
+      }
+
+      .aether-video-dialog__header,
+      .aether-video-dialog__footer {
+        padding: 0.8rem 0.9rem;
+      }
+
+      .aether-video-dialog__footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+    }
+
+    #home .content1 h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem !important;
+      line-height: 1.25;
+    }
+
+    #home .content1 > p {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    #home .content1 > div:not(.featured-actions) {
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    #home .content1 .chip {
+      padding: 0.25rem 0.45rem;
+      font-size: 0.7rem;
+    }
+
+    #home .featured-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      padding-top: 0;
+    }
+
+    #home .featured-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    #home .featured-action:hover,
+    #home .featured-action:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+    }
+
+    #home .featured-action[aria-disabled="true"] {
+      color: var(--muted);
+      cursor: default;
+    }
+
+    @media (max-width: 900px) {
+      #home {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+        padding: 110px 6.5rem 2rem 1rem;
+      }
+
+      #home .content1 > img {
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #home {
+        padding: 110px 6rem 2rem 0.85rem;
+      }
+    }
+
+    :root {
+      --neon: #00e5ff;
+      --neon-2: #2979ff;
+      --neon-glow: rgba(0, 229, 255, 0.55);
+      --neon-soft: rgba(0, 229, 255, 0.14);
+    }
+
+    :root[data-theme="light"] {
+      --neon: #2563eb;
+      --neon-2: #3b82f6;
+      --neon-glow: rgba(37, 99, 235, 0.3);
+      --neon-soft: rgba(37, 99, 235, 0.1);
+    }
+
+    #home .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    #home .content .chip,
+    #home .content1 .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 10px;
+      background: rgba(0, 229, 255, 0.06);
+      color: #dff6ff;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+
+    #home .chip i {
+      color: var(--neon);
+      font-size: 12px;
+      filter: drop-shadow(0 0 5px var(--neon-glow));
+      transition: transform 0.25s ease;
+    }
+
+    #home .chip:hover {
+      border-color: var(--neon);
+      background: rgba(0, 229, 255, 0.16);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px var(--neon-glow), inset 0 0 10px rgba(0, 229, 255, 0.15);
+    }
+
+    #home .chip:hover i {
+      transform: scale(1.25) rotate(-6deg);
+    }
+
+    #home .chip a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #home .chip.link {
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--neon), var(--neon-2));
+      color: #001018;
+      font-weight: 700;
+      box-shadow: 0 0 16px var(--neon-glow);
+    }
+
+    #home .chip.link i {
+      color: #001018;
+      filter: none;
+    }
+
+    #home .chip.link:hover {
+      color: #001018;
+      box-shadow: 0 0 30px var(--neon), 0 0 60px var(--neon-glow);
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    #home .tech-row {
+      margin-top: 4px;
+    }
+
+    #home .content .statbar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 0;
+    }
+
+    #home .stat {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 6px 10px;
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 12px;
+      background: rgba(4, 12, 28, 0.7);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    #home .stat::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      content: "";
+      opacity: 0.5;
+      transform: scaleX(0.3);
+      transition: all 0.3s ease;
+    }
+
+    #home .stat i {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--neon);
+      font-size: 18px;
+      filter: drop-shadow(0 0 8px var(--neon-glow));
+    }
+
+    #home .stat:hover {
+      border-color: rgba(0, 229, 255, 0.6);
+      transform: translateY(-4px);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+    }
+
+    #home .stat:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    #home .stat b {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      font-family: "Orbitron", "Poppins", sans-serif;
+      font-size: 12px;
+      line-height: 1.3;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+
+    #home .stat div {
+      color: var(--muted);
+      font-size: 0.7em;
+      letter-spacing: 0.4px;
+    }
+
+    :root[data-theme="light"] #home .chip {
+      border-color: rgba(37, 99, 235, 0.3);
+      background: rgba(37, 99, 235, 0.06);
+      color: var(--text);
+    }
+
+    :root[data-theme="light"] #home .chip:hover {
+      background: rgba(37, 99, 235, 0.12);
+      color: #102a43;
+      box-shadow: 0 0 18px var(--neon-glow), inset 0 0 10px rgba(37, 99, 235, 0.1);
+    }
+
+    :root[data-theme="light"] #home .stat {
+      border-color: rgba(37, 99, 235, 0.18);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    :root[data-theme="light"] #home .stat:hover {
+      border-color: var(--neon);
+      box-shadow: 0 0 24px var(--neon-glow);
+    }
+
+    :root[data-theme="light"] #home .stat b {
+      color: #102a43;
+    }
+
+    @media (min-width: 901px) {
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      main {
+        height: 100vh;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      #home {
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        min-height: 100vh;
+        margin: 0;
+        padding: 100px 24px 40px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      #home::before {
+        inset: 0;
+        width: auto;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      html,
+      body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      main {
+        height: auto;
+        min-height: 100vh;
+        padding: 0;
+        overflow: visible;
+      }
+
+      #home {
+        height: auto;
+        min-height: auto;
+      }
+    }
+
+  </style>
+  <link rel="stylesheet" href="portfolio-theme.css" />
+</head>
+
+<body>
+  <!-- MOBILE ACTION NAV (appears under 900px) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-brand">
+      <img src="LOGO_JUDGE.png" alt="Judge Logo" />
+      <span>JUDGE</span>
+    </div>
+    <a class="menu-item" href="index.html">
+      <i class="bx bx-home"></i>
+      <span>Home</span>
+    </a>
+
+    <a class="menu-item" href="about.html">
+      <i class="bx bx-info-circle"></i>
+      <span>About</span>
+    </a>
+
+    <a class="menu-item" href="project.html">
+      <i class="bx bx-briefcase"></i>
+      <span>Projects</span>
+    </a>
+
+    <a class="menu-item" href="roadmap.html#skills">
+      <i class="bx bx-bar-chart-alt-2"></i>
+      <span>Skills</span>
+    </a>
+
+    <a class="menu-item" href="roadmap.html#roadmap">
+      <i class="bx bx-map"></i>
+      <span>Road-map</span>
+    </a>
+
+    <a class="menu-item" href="connect.html">
+      <i class="bx bx-phone-call"></i>
+      <span>Connect</span>
+    </a>
+    <button class="menu-item theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+      <i class="fas fa-sun" aria-hidden="true"></i>
+      <span>Theme</span>
+    </button>
+  </nav>
+
+  <!-- DESKTOP HEADER -->
+  <header>
+    <div class="logo">
+      <img src="LOGO_JUDGE.png" alt="Church Logo" />
+      <span class="logo-divider" aria-hidden="true"></span>
+      <h1>ARTIFICIAL INTELLIGENCE &amp; ROBOTICS</h1>
+    </div>
+
+    <div class="header-actions">
+      <nav class="desktop-nav">
+        <ul id="nav-links">
+          <li><a href="index.html" class="active-link">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="roadmap.html#skills">Skills</a></li>
+          <li><a href="roadmap.html#roadmap">Road-map</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SECTION -->
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="content">
+
+
+        <p>Hi, I'm</p>
+        <h1>
+          Judge Tshwarelo —
+          <span class="accent">Mathematical Science</span>
+        </h1>
+        <p style="margin-bottom: 20px;">
+          Technology enthusiast and software developer exploring 
+          the intersection of Artificial Intelligence, Data Science,
+          and Autonomous Systems. Passionate about building intelligent 
+          software, developing innovative technologies, and engineering
+          solutions to real-world problems.
+        </p>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> FULL STACK PHP DEVELOPER</span>
+          <span class="chip"><i class="fa-solid fa-brain" aria-hidden="true"></i> ARTIFICIAL INTELLIGENCE</span>
+          <span class="chip"><i class="fa-solid fa-code" aria-hidden="true"></i> SOFTWARE DEVELOPMENT</span>
+          <span class="chip"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> DATA </span>
+          <span class="chip"><i class="fa-solid fa-helicopter" aria-hidden="true"></i> DRONE TECH</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="project.html">View Projects</a>
+          <a class="btn ghost" href="resume.pdf" download>Download Resume</a>
+        </div>
+
+        <div class="statbar">
+          <div class="stat">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+            <b>20+</b>
+            <div>Portfolio Projects</div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <b>4</b>
+            <div>Hackathon Participation</div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-atom" aria-hidden="true"></i>
+            <b>CS × MATHS x PHYSICS</b>
+            <div>Interdisciplinary</div>
+          </div>
+        </div>
+      </div>
+      <div class="content1">
+        <p><sub>Featured project</sub></p>
+        <h2 style="font-size: 25px; font-weight: bold;">Aether Intelligence - Emergency Response System</h2>
+
+        <button class="aether-video-preview" type="button" data-aether-video-open
+          aria-label="Open the Aether Intelligence project video with audio controls"
+          aria-haspopup="dialog" aria-controls="aether-video-dialog">
+          <video muted playsinline loop preload="metadata" poster="aether-logo.png" aria-hidden="true" tabindex="-1">
+            <source src="Aether%20Vid.mp4" type="video/mp4">
+          </video>
+          <span class="aether-video-preview__play" aria-hidden="true">
+            <i class="fa-solid fa-play"></i>
+          </span>
+          <span class="aether-video-preview__caption" aria-hidden="true">
+            
+            <span>Hover to preview · Click to watch with sound</span>
+          </span>
+        </button>
+        <p>An emergency intelligence prototype using a Smart wearables,
+          Medical Drones and real-time 3D Digital Twin to visualize incidents and 
+          emergency resources enabling intelligent resource allocation and 
+          emergency response across a simulated 3D environment.</p>
+        <div>
+          <div class="chips tech-row">
+            <span class="chip"><i class="fa-brands fa-python" aria-hidden="true"></i> Python3</span>
+            <span class="chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i> C / C++</span>
+            <span class="chip"><i class="fa-solid fa-cube" aria-hidden="true"></i> Three.js</span>
+            <span class="chip"><i class="fa-brands fa-js" aria-hidden="true"></i> JS</span>
+            <span class="chip link">
+              <a href="https://github.com/JudgeTshwarelo/Aether-Intelligence-Robo-rumble-26" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="aether-video-dialog" id="aether-video-dialog" aria-labelledby="aether-video-title">
+    <div class="aether-video-dialog__header">
+      <div class="aether-video-dialog__footer">
+      <span>Press Esc or select × to close</span>
+    </div>
+      <button class="aether-video-dialog__close" type="button" aria-label="Close video">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <video class="aether-video-dialog__player" controls playsinline preload="metadata">
+      <source src="Aether%20Vid.mp4" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+    
+  </dialog>
+
+  <script>
+    // Service worker registration (optional)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/service-worker.js").catch(() => { });
+    }
+  </script>
+  <script src="portfolio-theme.js"></script>
+  <script>
+    (() => {
+      const previewButton = document.querySelector(".aether-video-preview");
+      const previewVideo = previewButton?.querySelector("video");
+      const dialog = document.querySelector("#aether-video-dialog");
+      const player = dialog?.querySelector("video");
+
+      if (!previewButton || !previewVideo || !dialog || !player) return;
+
+      const play = (video) => {
+        video.play().catch((error) => {
+          if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+            console.error("Unable to play the Aether Intelligence video.", error);
+          }
+        });
+      };
+
+      const openPlayer = () => {
+        previewVideo.pause();
+        dialog.showModal();
+        play(player);
+      };
+
+      document.querySelectorAll("[data-aether-video-open]").forEach((button) => {
+        button.addEventListener("click", openPlayer);
+      });
+
+      previewButton.addEventListener("pointerenter", () => {
+        previewVideo.muted = true;
+        play(previewVideo);
+      });
+
+      previewButton.addEventListener("pointerleave", () => {
+        previewVideo.pause();
+        previewVideo.currentTime = 0;
+      });
+
+      previewButton.addEventListener("focus", () => {
+        previewVideo.muted = true;
+        play(previewVideo);
+      });
+
+      previewButton.addEventListener("blur", () => {
+        previewVideo.pause();
+        previewVideo.currentTime = 0;
+      });
+
+      dialog.querySelector(".aether-video-dialog__close").addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("close", () => {
+        player.pause();
+        player.currentTime = 0;
+      });
+    })();
+  </script>
+</body>
+
+</html>
