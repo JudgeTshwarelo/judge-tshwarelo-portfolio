@@ -1,7 +1,8 @@
 # Judge Tshwarelo | Personal Portfolio
 
 <p align="center">
-  <img src="assets/images/profile/judge-logo.png" alt="Judge Tshwarelo Logo" width="120">
+  <img src="judge-tshwarelo-portfolio/Judge-Personal-Portfolio-V2 1 0/Files
+/20250414_090607.jpg" alt="Judge Tshwarelo Logo" width="120">
 </p>
 
 <h3 align="center">Mathematical Science Student | AI & Software Development | Data Science | Autonomous Systems</h3>
